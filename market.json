@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "title": {
+    "en": "sweetpoints DSH plugins",
+    "zh": "sweetpoints 插件市场"
+  },
+  "description": {
+    "en": "DeepSeek Harness bundles published by sweetpoints.",
+    "zh": "sweetpoints 发布的 DeepSeek Harness 插件合集。"
+  },
+  "metadata": {
+    "categories": {
+      "3d": {
+        "title": {
+          "en": "3D & rendering",
+          "zh": "3D 与渲染"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@sweetpoints/dsh-blender",
+      "title": {
+        "en": "Blender",
+        "zh": "Blender"
+      },
+      "description": {
+        "en": "Inspect, edit, render, and export Blender scenes headlessly with three tools and a loadable skill.",
+        "zh": "通过三个工具和一个可按需加载的技能，在后台检查、编辑、渲染并导出 Blender 场景。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8cGF0aCBkPSJNMTggNi41IDI4LjUgMTIuMiAxOCAxNy45IDcuNSAxMi4yWiIgZmlsbD0iI0YyQjMzRCIvPgogIDxwYXRoIGQ9Ik03LjUgMTIuMiAxOCAxNy45VjI5LjVMNy41IDIzLjhaIiBmaWxsPSIjRDk4QTI0Ii8+CiAgPHBhdGggZD0iTTI4LjUgMTIuMiAxOCAxNy45VjI5LjVsMTAuNS01LjdaIiBmaWxsPSIjQjk2RjE2Ii8+CiAgPHBhdGggZD0iTTE4IDYuNSAyOC41IDEyLjIgMTggMTcuOVoiIGZpbGw9IiNGRkQzN0EiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI3LjgiIGN5PSI3LjIiIHI9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNTU2OCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICA8Y2lyY2xlIGN4PSIyNy44IiBjeT0iNy4yIiByPSIwLjc1IiBmaWxsPSIjNEE1NTY4Ii8+Cjwvc3ZnPgo=",
+      "author": "sweetpoints",
+      "homepage": "https://github.com/sweetpoints/dsh-blender-plugin#readme",
+      "repository": {
+        "url": "https://github.com/sweetpoints/dsh-blender-plugin"
+      },
+      "metadata": {
+        "category": "3d",
+        "keywords": [
+          "blender",
+          "3d",
+          "render",
+          "bpy",
+          "gltf"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1795796379,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sweetpoints/dsh-blender-plugin",
+            "commit": "e0ed53926329cf5f4262eacc3f2da150fd23bc18"
+          }
+        }
+      ]
+    }
+  ]
+}
