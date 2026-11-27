@@ -30,7 +30,11 @@ if wanted:
         raise RuntimeError('no object named %r' % wanted)
     objects = [target]
 else:
-    objects = [obj for obj in scene.objects if obj.type == 'MESH' and obj.visible_get()]
+    excluded = set(job.get('exclude') or [])
+    objects = [
+        obj for obj in scene.objects
+        if obj.type == 'MESH' and obj.visible_get() and obj.name not in excluded
+    ]
 
 if not objects:
     raise RuntimeError('no visible mesh objects to frame')

@@ -704,6 +704,11 @@ function createTools(ctx, options) {
           items: { type: 'string', enum: ['front', 'back', 'left', 'right', 'top'] },
           description: 'Views to render. Defaults to front, right, back, and top. front looks from -Y, right from +X, top from +Z.',
         },
+        exclude: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Object names to leave out of the framing and the render, such as a room-sized backdrop.',
+        },
         output: { type: 'string', description: 'Output directory, relative to the session working directory. Defaults to renders/views-<timestamp>.' },
         width: { type: 'integer', description: 'Image width in pixels, from 64 to 4096. Defaults to 768.' },
         height: { type: 'integer', description: 'Image height in pixels, from 64 to 4096. Defaults to 768.' },
@@ -751,6 +756,10 @@ function createTools(ctx, options) {
       if (!isRecord(args)) throw new Error('invalid arguments: expected an object')
       const blend = optionalString(args, 'blend')
       const target = optionalString(args, 'object')
+      const exclude = Array.isArray(args.exclude) ? args.exclude : undefined
+      if (exclude !== undefined && exclude.some(name => typeof name !== 'string')) {
+        throw new Error('invalid exclude: expected an array of object names')
+      }
       const requestedViews = Array.isArray(args.views) ? args.views : undefined
       const validViews = ['front', 'back', 'left', 'right', 'top']
       if (requestedViews !== undefined) {
@@ -776,6 +785,7 @@ function createTools(ctx, options) {
           width,
           height,
           ...target !== undefined ? { object: target } : {},
+          ...exclude !== undefined ? { exclude } : {},
           ...requestedViews !== undefined ? { views: requestedViews } : {},
         }), 'utf8')
         const result = await spawnBlender({

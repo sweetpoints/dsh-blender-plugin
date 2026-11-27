@@ -115,6 +115,7 @@ const views = await call('blender_views', {
   width: 320,
   height: 320,
   output: 'blender-demo/qc-views',
+  exclude: ['Backdrop', 'Floor'],
 })
 expect('QC views rendered', views.ok && views.value.views.length === 2 && existsSync(views.value.views[0].path))
 expect('QC view bounds reported', views.ok && Array.isArray(views.value.bounds.size) && views.value.bounds.size.length === 3)
