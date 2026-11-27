@@ -108,6 +108,17 @@ const rendered = await call('blender_render', { blend: sceneFile, output, width:
 expect('render wrote a PNG', rendered.ok && existsSync(output) && statSync(output).size > 1000)
 expect('render reports dimensions', rendered.ok && rendered.value.width === 320 && rendered.value.height === 200)
 
+// 4b. Orthographic QC views
+const views = await call('blender_views', {
+  blend: 'blender-demo/suzanne.blend',
+  views: ['front', 'right'],
+  width: 320,
+  height: 320,
+  output: 'blender-demo/qc-views',
+})
+expect('QC views rendered', views.ok && views.value.views.length === 2 && existsSync(views.value.views[0].path))
+expect('QC view bounds reported', views.ok && Array.isArray(views.value.bounds.size) && views.value.bounds.size.length === 3)
+
 // 5. Python failure surfaces stderr
 const broken = await call('blender_run', { code: 'raise RuntimeError("boom-marker")' })
 expect('python exception is reported', !broken.ok && /boom-marker/.test(broken.error.message) && /Traceback/.test(broken.error.message))

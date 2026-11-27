@@ -5,7 +5,18 @@ A DeepSeek Harness bundle that adds Blender capability to every agent session:
 - **`blender_inspect`** summarizes a `.blend` file: scene and render settings, frame range, objects with transforms, materials, mesh statistics, collections, data blocks.
 - **`blender_run`** executes Python inside Blender in background mode: modeling, modifiers, geometry nodes, animation, import, and export (glTF/FBX/OBJ/STL).
 - **`blender_render`** renders one frame to a PNG/JPEG/WebP and returns its path for `read_image`.
+- **`blender_views`** renders orthographic front/right/back/top QC views and returns the scene bounds, so silhouette and proportions can be checked before a beauty render.
 - **`blender`** runtime skill with the headless workflow, bpy recipes, and Blender 5.x engine notes; the agent loads it on demand.
+
+## Inspired by
+
+The tool surface and workflow draw on public Blender agent projects:
+
+- [sixtysevenlf/dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin) — DSH × Blender with a GUI bridge, a compact tool surface, an ops catalog, and a modeling skill built around evidence and QC.
+- [blender-skills](https://github.com/ble/blender-skills) — 28 agent skills covering the Blender 5.x pipeline.
+- [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) — the reference Blender MCP server.
+
+The most useful lesson from those projects: a scripted agent should not freehand human faces or figures; it should measure, use base meshes and assets, and verify with orthographic views and numbers.
 
 ## Install
 

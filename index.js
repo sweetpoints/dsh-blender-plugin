@@ -690,7 +690,128 @@ function createTools(ctx, options) {
     },
   }
 
-  return [runTool, renderTool, inspectTool]
+  const viewsTool = {
+    name: 'blender_views',
+    description: 'Render orthographic QC views of a .blend or the whole scene (front, back, left, right, top) into a directory and return their paths plus the scene bounds. Use it to check silhouette, proportions, symmetry, floating parts, and placement before a beauty render; read the images with read_image.',
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        blend: { type: 'string', description: 'A .blend file to open, relative to the session working directory. Omit to render the factory startup scene.' },
+        object: { type: 'string', description: 'Frame only this object. Defaults to every visible mesh in the scene.' },
+        views: {
+          type: 'array',
+          items: { type: 'string', enum: ['front', 'back', 'left', 'right', 'top'] },
+          description: 'Views to render. Defaults to front, right, back, and top. front looks from -Y, right from +X, top from +Z.',
+        },
+        output: { type: 'string', description: 'Output directory, relative to the session working directory. Defaults to renders/views-<timestamp>.' },
+        width: { type: 'integer', description: 'Image width in pixels, from 64 to 4096. Defaults to 768.' },
+        height: { type: 'integer', description: 'Image height in pixels, from 64 to 4096. Defaults to 768.' },
+        timeoutMs: { type: 'integer', description: 'Kill Blender after this many milliseconds; defaults to the plugin timeout (300000).' },
+        factoryStartup: { type: 'boolean', description: 'Load factory settings instead of the user\'s preferences and addons. Defaults to true.' },
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          dir: { type: 'string' },
+          bounds: { type: 'object' },
+          blender: { type: 'string' },
+          width: { type: 'integer' },
+          height: { type: 'integer' },
+          views: {
+            type: 'array',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string' },
+                path: { type: 'string' },
+                bytes: { type: 'integer' },
+              },
+              required: ['name', 'path', 'bytes'],
+            },
+          },
+        },
+        required: ['dir', 'bounds', 'blender', 'width', 'height', 'views'],
+      },
+      render: (_args, value) => [{
+        type: 'text',
+        text: `Rendered ${value.views.length} QC view(s) into ${value.dir}.\n`
+          + value.views.map(view => `- ${view.name}: ${view.path} (${formatBytes(view.bytes)})`).join('\n')
+          + `\nScene bounds: ${value.bounds.size.join(' × ')} (min ${value.bounds.min.join(', ')}).\n`
+          + 'Read each view with read_image and compare it with the reference before changing geometry.',
+      }],
+    },
+    presentCall: presentTerminalCall,
+    presentResult: presentTerminalResult,
+    async execute(args, exec) {
+      if (!isRecord(args)) throw new Error('invalid arguments: expected an object')
+      const blend = optionalString(args, 'blend')
+      const target = optionalString(args, 'object')
+      const requestedViews = Array.isArray(args.views) ? args.views : undefined
+      const validViews = ['front', 'back', 'left', 'right', 'top']
+      if (requestedViews !== undefined) {
+        if (requestedViews.some(view => typeof view !== 'string' || !validViews.includes(view))) {
+          throw new Error(`invalid views: expected any of ${validViews.join(', ')}`)
+        }
+        if (requestedViews.length === 0) throw new Error('views must not be empty')
+      }
+      const width = optionalInteger(args, 'width', 64, 4096) ?? 768
+      const height = optionalInteger(args, 'height', 64, 4096) ?? 768
+      const timeoutMs = resolveTimeout(args.timeoutMs, options.timeoutMs)
+      const factoryStartup = optionalBoolean(args, 'factoryStartup') ?? options.factoryStartup
+      const { blender, cwd } = await prepare(exec)
+      const blendPath = blend === undefined ? undefined : requireBlendFile(cwd, blend)
+      const outputDir = resolve(cwd, optionalString(args, 'output') ?? join('renders', `views-${timestampSuffix()}`))
+      await mkdir(outputDir, { recursive: true })
+
+      const work = await mkdtemp(join(tmpdir(), 'dsh-blender-'))
+      try {
+        const jobFile = join(work, 'job.json')
+        await writeFile(jobFile, JSON.stringify({
+          outputDir,
+          width,
+          height,
+          ...target !== undefined ? { object: target } : {},
+          ...requestedViews !== undefined ? { views: requestedViews } : {},
+        }), 'utf8')
+        const result = await spawnBlender({
+          binary: blender,
+          args: buildBlenderArgs({
+            blend: blendPath,
+            script: join(HERE, 'python', 'views.py'),
+            extra: [jobFile],
+            factoryStartup,
+          }),
+          cwd,
+          timeoutMs,
+          signal: exec.signal,
+          cap: options.maxOutputBytes,
+        })
+        if (result.spawnError !== undefined) {
+          throw new Error(`could not start Blender (${blender}): ${result.spawnError.message}`)
+        }
+        if (result.timedOut) {
+          throw new Error(`Blender QC views timed out after ${timeoutMs} ms.\n\n${failureDetail(result)}`)
+        }
+        if (result.exitCode !== 0) {
+          throw new Error(`Blender QC views failed (exit ${result.exitCode}).\n\n${failureDetail(result)}`)
+        }
+        const info = parseMarker(result.stdout)
+        if (info === undefined) {
+          throw new Error(`Blender finished without reporting QC views.\n\n${failureDetail(result)}`)
+        }
+        return info
+      } finally {
+        await rm(work, { recursive: true, force: true })
+      }
+    },
+  }
+
+  return [runTool, renderTool, inspectTool, viewsTool]
 }
 
 /* ------------------------------------------------------------------- skill */

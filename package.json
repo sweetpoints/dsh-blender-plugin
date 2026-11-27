@@ -1,6 +1,6 @@
 {
   "name": "@sweetpoints/dsh-blender",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Blender tools and a Blender skill for DeepSeek Harness: inspect, edit, render, and export 3D scenes headlessly.",
   "author": "sweetpoints",

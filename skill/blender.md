@@ -4,10 +4,11 @@ Use the `blender_*` tools to build, inspect, render, and export 3D scenes. Every
 
 ## Recommended loop
 
-1. `blender_inspect` on an existing `.blend` to learn object, collection, material, camera, and render-setting names before editing.
-2. `blender_run` with Python to build or change the scene and save it (or to export assets).
-3. `blender_render` to render one frame to an image path.
-4. `read_image` on the returned path to check the result, then iterate on small renders (for example 640x360) and raise resolution only for the final pass.
+1. `blender_inspect` on an existing `.blend` to learn object, collection, material, camera, and render-setting names, dimensions, and render settings before editing.
+2. `blender_run` with Python to build or change the scene and save it (or to export assets). Change one thing per call.
+3. `blender_views` to render orthographic front/right/back/top views and read the scene bounds.
+4. `read_image` on each view and on a low-resolution `blender_render` frame; compare silhouette and proportions before continuing.
+5. Raise resolution and samples only for the final pass.
 
 ## Writing Python for `blender_run`
 
@@ -24,6 +25,25 @@ bpy.context.view_layer.objects.active = obj
 
 - After changing transforms, call `bpy.context.view_layer.update()` before reading `matrix_world`, `dimensions`, or bounding boxes.
 - Rotations are radians. Default scenes come from factory settings: one Cube, Light, and Camera. Remove the cube with `bpy.data.objects.remove(obj, do_unlink=True)`.
+
+## Scale, orientation, and verification
+
+- Blender units default to metres: 1 BU = 1 m, +Z up, -Y forward. Read `scene.unit_settings` before writing dimensions; do not mix metres and millimetres.
+- Write dimensions in metres from a stated reference. If the reference has no known size, keep pixel ratios and say the scale is unverified instead of inventing millimetres.
+- Verify with numbers and views, not with a single beauty render:
+  - `blender_inspect` reports object dimensions, locations, mesh counts, and the render settings.
+  - `blender_views` reports the scene bounding box and renders orthographic views for silhouette and symmetry checks.
+  - `blender_render` reports image size and path; `read_image` lets you compare against the reference.
+- Before a final render check: total bounds match the plan, no floating or interpenetrating parts, the active camera frames the subject, and lights produce the intended contrast.
+
+## What this toolchain cannot do
+
+Procedural primitives and a scripted agent cannot sculpt a convincing human face or figure by hand. Do not attempt freehand character anatomy; route around it instead:
+
+- **Use a base mesh.** CC0 human base meshes exist (for example Blender Studio's Human Base Meshes bundle) and give correct anatomy, eyelids, and ears. Import one, then style accessories around it.
+- **Use ready-made assets** for props and environments, then set materials and lighting.
+- **Build hard-surface or stylized forms parametrically** from cross-sections, lathes, or lofted profiles, where the silhouette is defined by numbers rather than by freehand vertex placement.
+- When the result still depends on sculpting, texture painting, or hair grooming, say so and deliver the geometry as a blockout instead of claiming a finished character.
 
 ## Common recipes
 
