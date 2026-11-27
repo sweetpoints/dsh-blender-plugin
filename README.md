@@ -45,6 +45,15 @@ plugin_manager install_bundle target: git+https://github.com/sweetpoints/dsh-ble
 
 Use the commit named by `market.json`; a branch name also works when installing interactively.
 
+## Release a new version
+
+1. Change the code and bump `version` in `package.json`.
+2. Commit and push.
+3. Append a `versions` entry to `market.json` with the new version, its commit SHA, and a `publishTimestamp`; keep older entries.
+4. Install or update from the market.
+
+The index lists immutable commits, so an existing version keeps installing the code it was published with.
+
 ## Requirements and limits
 
 - Blender 4.x or 5.x installed locally. Verified on Blender 5.3 on macOS.
