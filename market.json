@@ -26,8 +26,8 @@
         "zh": "Blender"
       },
       "description": {
-        "en": "Inspect, edit, render, and export Blender scenes headlessly with three tools and a loadable skill.",
-        "zh": "通过三个工具和一个可按需加载的技能，在后台检查、编辑、渲染并导出 Blender 场景。"
+        "en": "Inspect, edit, render, and export Blender scenes headlessly with four tools and a loadable skill, including orthographic QC views for silhouette and proportion checks.",
+        "zh": "通过四个工具和一个可按需加载的技能，在后台检查、编辑、渲染并导出 Blender 场景，含用于剪影与比例检查的正交质检视图。"
       },
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8cGF0aCBkPSJNMTggNi41IDI4LjUgMTIuMiAxOCAxNy45IDcuNSAxMi4yWiIgZmlsbD0iI0YyQjMzRCIvPgogIDxwYXRoIGQ9Ik03LjUgMTIuMiAxOCAxNy45VjI5LjVMNy41IDIzLjhaIiBmaWxsPSIjRDk4QTI0Ii8+CiAgPHBhdGggZD0iTTI4LjUgMTIuMiAxOCAxNy45VjI5LjVsMTAuNS01LjdaIiBmaWxsPSIjQjk2RjE2Ii8+CiAgPHBhdGggZD0iTTE4IDYuNSAyOC41IDEyLjIgMTggMTcuOVoiIGZpbGw9IiNGRkQzN0EiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI3LjgiIGN5PSI3LjIiIHI9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNTU2OCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICA8Y2lyY2xlIGN4PSIyNy44IiBjeT0iNy4yIiByPSIwLjc1IiBmaWxsPSIjNEE1NTY4Ii8+Cjwvc3ZnPgo=",
       "author": "sweetpoints",
@@ -62,6 +62,15 @@
             "type": "git",
             "url": "https://github.com/sweetpoints/dsh-blender-plugin",
             "commit": "c1c1b00aae5e6505ff17df020fc83e8acd765740"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "publishTimestamp": 1795800258,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sweetpoints/dsh-blender-plugin",
+            "commit": "05de240f70b666f7ca8219b7a27c642d976ce85e"
           }
         }
       ]
