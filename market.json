@@ -54,6 +54,15 @@
             "url": "https://github.com/sweetpoints/dsh-blender-plugin",
             "commit": "e0ed53926329cf5f4262eacc3f2da150fd23bc18"
           }
+        },
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1795800219,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sweetpoints/dsh-blender-plugin",
+            "commit": "c1c1b00aae5e6505ff17df020fc83e8acd765740"
+          }
         }
       ]
     }
