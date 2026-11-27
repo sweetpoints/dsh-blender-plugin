@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Blender",
+    "description": "Inspect, edit, render, and export 3D scenes with Blender in background mode. Adds the blender_inspect, blender_run, and blender_render tools plus a loadable Blender skill. Each call starts one short-lived Blender process from the installed Blender binary; nothing is shown on screen and no state persists between calls, so save a .blend or rebuild the scene each time. Renders default to <workspace>/renders and are returned as file paths; view them with read_image. Scripts run with your user account's full filesystem permissions and are not sandboxed, so review generated code before running it. When Blender is not auto-detected, set the BLENDER_PATH environment variable or the blenderPath value on this plugin row in the profile patch. Disabling this bundle removes the tools and the skill."
+  }
+}

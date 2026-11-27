@@ -1,0 +1,44 @@
+{
+  "name": "@sweetpoints/dsh-blender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blender tools and a Blender skill for DeepSeek Harness: inspect, edit, render, and export 3D scenes headlessly.",
+  "author": "sweetpoints",
+  "homepage": "https://github.com/sweetpoints/dsh-blender-plugin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sweetpoints/dsh-blender-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sweetpoints/dsh-blender-plugin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "blender",
+    "3d",
+    "render",
+    "bpy",
+    "gltf"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "python",
+    "skill",
+    "locale",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

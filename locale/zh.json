@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Blender",
+    "description": "以后台模式用 Blender 检查、编辑、渲染并导出 3D 场景。新增 blender_inspect、blender_run、blender_render 三个工具，以及可按需加载的 Blender 技能。每次调用都会用已安装的 Blender 可执行文件启动一个短生命周期的进程，不显示任何界面，调用之间状态不保留，因此需要保存 .blend 或每次重新构建场景。渲染结果默认写入 <工作区>/renders，以文件路径返回，可用 read_image 查看。脚本以当前用户身份运行、拥有完整文件系统权限且不经沙箱，执行生成的代码前请先审阅。若未自动检测到 Blender，请设置 BLENDER_PATH 环境变量，或在 profile 补丁中为这个插件行设置 blenderPath。停用本插件包会移除这些工具和技能。"
+  }
+}

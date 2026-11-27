@@ -1,0 +1,6 @@
+# Blender capability bundle: three model-facing tools plus one runtime skill.
+# Config fields: blenderPath (binary override), timeoutMs (default 300000),
+# maxOutputBytes (default 32768), factoryStartup (default true).
+- insert:
+    - id: tool-blender
+      name: '@sweetpoints/dsh-blender'
